@@ -9,7 +9,7 @@
 # Compiler flags:
 #   -g3   -> include debug information (useful for finding bugs)
 #   -Wall -> show all compiler warnings
-CXXFLAGS = -g3 -Wall -fmessage-length=0
+CXXFLAGS = -g3 -w -fmessage-length=0
 
 # Object files produced by compiling each .cpp source file
 OBJS = util.o sprite.o game.o

@@ -16,6 +16,8 @@
 #include <iostream> // for cout / cin
 #include <string>   // for string
 #include <cmath>    // for cos, sin, sqrt, etc.
+#include <cstdlib>
+#include <ctime>
 
 using namespace std;
 
@@ -56,6 +58,77 @@ void SetCanvasSize(int width, int height)
     glLoadIdentity();
 }
 
+// 20x20 grid logic
+const int GRID_ROWS = 20;
+const int GRID_COLS = 20;
+const int CELL_SIZE = 48;
+
+int grid[20][20] = {
+    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
+
+int colToXCoord(int col)
+{
+    return col * CELL_SIZE;
+}
+
+int rowToYCoord(int row)
+{
+    return (GRID_ROWS - 1 - row) * CELL_SIZE;
+}
+
+// buildings logic
+void drawBuilding(int x, int y)
+{
+    // 0, 90, 180, 270
+    // int rot = 90 * (rand() % 4);
+    DrawSprite("building.png", x, y, 0, 1);
+}
+
+void drawCell(int row, int col, int type)
+{
+    int x = colToXCoord(col);
+    int y = rowToYCoord(row);
+
+    if (type == 0)
+    {
+        DrawSquare(x, y, CELL_SIZE, colors[WHITE]);
+    }
+    else if (type == 1)
+    {
+        drawBuilding(x, y);
+    }
+}
+
+void drawGrid(int rows, int cols)
+{
+    for (int i = 0; i < rows; i++)
+    {
+        for (int j = 0; j < cols; j++)
+        {
+            drawCell(i, j, grid[i][j]);
+        }
+    }
+}
+
 // ============================================================
 //  drawCar
 //
@@ -64,7 +137,7 @@ void SetCanvasSize(int width, int height)
 // ============================================================
 void drawCar()
 {
-    DrawSprite("car.png", carX, carY, 0, 1); // x, y, rotation, scale
+    DrawSprite("./assets/sprites/cars/Sport/sport_red.png", carX, carY, 0, 1); // x, y, rotation, scale
 }
 
 // ============================================================
@@ -117,35 +190,39 @@ void GameDisplay()
 
     // --- Draw game objects ---
 
-    // A red square near the bottom center (x=400, y=20, size=40)
-    DrawSquare(400, 20, 40, colors[RED]);
+    // // A red square near the bottom center (x=400, y=20, size=40)
+    // DrawSquare(400, 20, 40, colors[RED]);
 
-    // A green square in the middle area
-    DrawSquare(250, 250, 20, colors[GREEN]);
+    // // A green square in the middle area
+    // DrawSquare(250, 250, 20, colors[GREEN]);
 
-    // Display the player's score in the top-left area
-    DrawString(50, 800, "Score = " + Num2Str(score), colors[MISTY_ROSE]);
+    // // Display the player's score in the top-left area
+    // DrawString(50, 800, "Score = " + Num2Str(score), colors[MISTY_ROSE]);
 
-    // A triangle: three corner points, then a color
-    DrawTriangle(300, 450, // vertex 1 (x1, y1)
-                 340, 450, // vertex 2 (x2, y2)
-                 320, 490, // vertex 3 (x3, y3)
-                 colors[MISTY_ROSE]);
+    // // A triangle: three corner points, then a color
+    // DrawTriangle(300, 450, // vertex 1 (x1, y1)
+    //              340, 450, // vertex 2 (x2, y2)
+    //              320, 490, // vertex 3 (x3, y3)
+    //              colors[MISTY_ROSE]);
 
-    // A vertical line from (550, 50) to (550, 480) with thickness 10
-    DrawLine(550, 50, 550, 480, 10, colors[MISTY_ROSE]);
+    // // A vertical line from (550, 50) to (550, 480) with thickness 10
+    // DrawLine(550, 50, 550, 480, 10, colors[MISTY_ROSE]);
 
-    // Three red circles in a row (like traffic lights or lives)
-    DrawCircle(50, 670, 10, colors[RED]);
-    DrawCircle(70, 670, 10, colors[RED]);
-    DrawCircle(90, 670, 10, colors[RED]);
+    // // Three red circles in a row (like traffic lights or lives)
+    // DrawCircle(50, 670, 10, colors[RED]);
+    // DrawCircle(70, 670, 10, colors[RED]);
+    // DrawCircle(90, 670, 10, colors[RED]);
 
-    // Some rounded rectangles – (x, y, width, height, color, corner_radius)
-    DrawRoundRect(500, 200, 50, 100, colors[DARK_SEA_GREEN], 70);
-    DrawRoundRect(100, 200, 100, 50, colors[DARK_OLIVE_GREEN], 20);
-    DrawRoundRect(100, 100, 50, 100, colors[DARK_OLIVE_GREEN], 30);
-    DrawRoundRect(200, 100, 100, 50, colors[LIME_GREEN], 40);
-    DrawRoundRect(350, 100, 100, 50, colors[LIME_GREEN], 20);
+    // // Some rounded rectangles – (x, y, width, height, color, corner_radius)
+    // DrawRoundRect(500, 200, 50, 100, colors[DARK_SEA_GREEN], 70);
+    // DrawRoundRect(100, 200, 100, 50, colors[DARK_OLIVE_GREEN], 20);
+    // DrawRoundRect(100, 100, 50, 100, colors[DARK_OLIVE_GREEN], 30);
+    // DrawRoundRect(200, 100, 100, 50, colors[LIME_GREEN], 40);
+    // DrawRoundRect(350, 100, 100, 50, colors[LIME_GREEN], 20);
+
+    // drawing here
+    // draw the grid
+    drawGrid(20, 20);
 
     // Draw the player's car
     drawCar();
@@ -308,9 +385,11 @@ void MouseClicked(int button, int state, int x, int y)
 // ============================================================
 int main(int argc, char *argv[])
 {
+    // random seed
+    srand(time(nullptr));
 
-    int windowWidth = 1020;
-    int windowHeight = 840;
+    int windowWidth = 960;
+    int windowHeight = 960;
 
     InitRandomizer(); // seed the random number generator
 

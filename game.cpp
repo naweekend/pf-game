@@ -100,13 +100,50 @@ void drawRoadPiece(int x, int y)
     DrawSprite("assets/sprites/road/road_piece.png", x + CELL_SIZE / 2, y + CELL_SIZE / 2, 0, 1);
 }
 
-void drawBuilding(int x, int y)
+// handle variants
+int roofVariant[GRID_ROWS][GRID_COLS] = {0};
+
+void initRoofVariants()
+{
+    for (int i = 0; i < GRID_ROWS - 1; i++)
+    {
+        for (int j = 0; j < GRID_COLS - 1; j++)
+        {
+            if (grid[i][j] == 1 &&
+                grid[i][j + 1] == 1 &&
+                grid[i + 1][j] == 1 &&
+                grid[i + 1][j + 1] == 1)
+            {
+                roofVariant[i][j] = 1 + (rand() % 3);
+            }
+        }
+    }
+}
+
+void drawBuilding(int x, int y, int variant)
+{
+    switch (variant)
+    {
+    case 1:
+        DrawSprite("assets/final/roof-1.png", x + CELL_SIZE, y - 3, 0, 0.1);
+        break;
+    case 2:
+        DrawSprite("assets/final/roof-2.png", x + CELL_SIZE, y - 3, 0, 0.1);
+        break;
+    case 3:
+        DrawSprite("assets/final/roof-3.png", x + CELL_SIZE, y - 3, 0, 0.1);
+        break;
+    default:
+        DrawSprite("assets/final/roof-1.png", x + CELL_SIZE, y - 3, 0, 0.1);
+        break;
+    }
+}
+
+void drawObstacle(int x, int y, int variant)
 {
     // 0, 90, 180, 270
     // int rot = 90 * (rand() % 4);
-    // DrawSquare(x, y, CELL_SIZE, colors[BLACK]);
-
-    DrawSprite("assets/final/roof-1.png", x + CELL_SIZE, y - 3, 0, 0.1);
+    DrawSprite("assets/final/obstacle-1.png", x + CELL_SIZE / 2, (y + CELL_SIZE / 2) - 2, 0, 0.05);
 }
 
 void drawRoadPieces(int rows, int cols)
@@ -120,8 +157,8 @@ void drawRoadPieces(int rows, int cols)
 
             if (grid[i][j] == 0)
             {
-                // DrawSquare(x, y, CELL_SIZE, colors[WHITE]);
-                drawRoadPiece(x, y);
+                DrawSquare(x, y, CELL_SIZE, colors[WHITE]);
+                // drawRoadPiece(x, y);
             }
         }
     }
@@ -140,7 +177,25 @@ void drawBuildings(int rows, int cols)
             {
                 int x = colToXCoord(j);
                 int y = rowToYCoord(i);
-                drawBuilding(x, y);
+                drawBuilding(x, y, roofVariant[i][j]);
+            }
+        }
+    }
+}
+
+void drawObstacles(int rows, int cols)
+{
+    for (int i = 0; i < rows; i++)
+    {
+        for (int j = 0; j < cols; j++)
+        {
+            int x = colToXCoord(j);
+            int y = rowToYCoord(i);
+
+            if (grid[i][j] == 2)
+            {
+                // DrawSquare(x, y, CELL_SIZE, colors[WHITE]);
+                drawObstacle(x, y, 1);
             }
         }
     }
@@ -150,6 +205,7 @@ void drawGrid(int rows, int cols)
 {
     drawRoadPieces(rows, cols);
     drawBuildings(rows, cols);
+    drawObstacles(rows, cols);
 }
 
 // ============================================================
@@ -520,6 +576,8 @@ int main(int argc, char *argv[])
 
     // Hand control to the library – it will call our functions as needed.
     // This line never returns.
+    // custom
+    initRoofVariants();
     glutMainLoop();
 
     return 0;

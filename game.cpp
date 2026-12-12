@@ -62,26 +62,26 @@ const int GRID_COLS = 20;
 const int CELL_SIZE = 48;
 
 int grid[20][20] = {
-    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-    {1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 2, 0},
+    {0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0},
     {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 2, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0},
     {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {1, 1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0},
+    {1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 2, 0},
     {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 1, 1, 0, 0},
+    {0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0},
     {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
+    {0, 0, 2, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0},
+    {0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
     {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0},
-    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
+    {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0}};
 
 int colToXCoord(int col)
 {
@@ -104,35 +104,52 @@ void drawBuilding(int x, int y)
 {
     // 0, 90, 180, 270
     // int rot = 90 * (rand() % 4);
-    DrawSquare(x, y, CELL_SIZE, colors[BLACK]);
-    // DrawSprite("building.png", x, y, 0, 1);
+    // DrawSquare(x, y, CELL_SIZE, colors[BLACK]);
+
+    DrawSprite("assets/final/roof-1.png", x + CELL_SIZE, y - 3, 0, 0.1);
 }
 
-void drawCell(int row, int col, int type)
-{
-    int x = colToXCoord(col);
-    int y = rowToYCoord(row);
-
-    if (type == 0)
-    {
-        // DrawSquare(x, y, CELL_SIZE, colors[WHITE]);
-        drawRoadPiece(x, y);
-    }
-    else if (type == 1)
-    {
-        drawBuilding(x, y);
-    }
-}
-
-void drawGrid(int rows, int cols)
+void drawRoadPieces(int rows, int cols)
 {
     for (int i = 0; i < rows; i++)
     {
         for (int j = 0; j < cols; j++)
         {
-            drawCell(i, j, grid[i][j]);
+            int x = colToXCoord(j);
+            int y = rowToYCoord(i);
+
+            if (grid[i][j] == 0)
+            {
+                // DrawSquare(x, y, CELL_SIZE, colors[WHITE]);
+                drawRoadPiece(x, y);
+            }
         }
     }
+}
+
+void drawBuildings(int rows, int cols)
+{
+    for (int i = 0; i < rows - 1; i++)
+    {
+        for (int j = 0; j < cols - 1; j++)
+        {
+            if (grid[i][j] == 1 &&
+                grid[i][j + 1] == 1 &&
+                grid[i + 1][j] == 1 &&
+                grid[i + 1][j + 1] == 1)
+            {
+                int x = colToXCoord(j);
+                int y = rowToYCoord(i);
+                drawBuilding(x, y);
+            }
+        }
+    }
+}
+
+void drawGrid(int rows, int cols)
+{
+    drawRoadPieces(rows, cols);
+    drawBuildings(rows, cols);
 }
 
 // ============================================================
@@ -144,12 +161,72 @@ void drawGrid(int rows, int cols)
 int carX = 0;
 int carY = 48;
 
+bool leftKeyDown = false;
+bool rightKeyDown = false;
+bool upKeyDown = false;
+bool downKeyDown = false;
+
+float posX = 0.0f;
+float posY = 48.0f;
+float carAngle = 0.0f;
+float speed = 0.0f;
+
+const float TURN_SPEED = 4.0f;
+const float ACCELERATION = 0.6f;
+const float MAX_SPEED = 5.0f;
+const float DAMPING = 0.85f;
+
 void drawCar()
 {
-    DrawSprite("./assets/final/yellow-taxi.png", carX + CELL_SIZE / 2, carY + CELL_SIZE / 2, 0, 0.05); // x, y, rotation, scale
+    DrawSprite("./assets/final/yellow-taxi.png", carX + CELL_SIZE / 2, carY + CELL_SIZE / 2, carAngle, 0.05); // x, y, rotation, scale
 }
 
-void moveCar() {}
+void moveCar()
+{
+    const float reverseMaxSpeed = MAX_SPEED - 1.5f;
+
+    if (upKeyDown && !downKeyDown)
+    {
+        speed += ACCELERATION;
+        if (speed > MAX_SPEED)
+        {
+            speed = MAX_SPEED;
+        }
+    }
+    else if (downKeyDown && !upKeyDown)
+    {
+        speed -= ACCELERATION;
+        if (speed < -reverseMaxSpeed)
+        {
+            speed = -reverseMaxSpeed;
+        }
+    }
+    else
+    {
+        speed *= DAMPING;
+        if (fabs(speed) < 0.05f)
+        {
+            speed = 0.0f;
+        }
+    }
+
+    float steerDir = (speed >= 0.0f) ? 1.0f : -1.0f;
+    if (leftKeyDown && !rightKeyDown)
+    {
+        carAngle += TURN_SPEED * steerDir;
+    }
+    else if (rightKeyDown && !leftKeyDown)
+    {
+        carAngle -= TURN_SPEED * steerDir;
+    }
+
+    float rad = (carAngle + 90) * 3.14159265f / 180.0f;
+    posX += cos(rad) * speed;
+    posY += sin(rad) * speed;
+
+    carX = round(posX);
+    carY = round(posY);
+}
 
 // ============================================================
 //  moveDemoCar
@@ -256,22 +333,42 @@ void NonPrintableKeys(int key, int x, int y)
 
     if (key == GLUT_KEY_LEFT)
     {
-        carX -= 10; // move car left
+        leftKeyDown = true;
     }
     else if (key == GLUT_KEY_RIGHT)
     {
-        carX += 10; // move car right
+        rightKeyDown = true;
     }
     else if (key == GLUT_KEY_UP)
     {
-        carY += 10; // move car up
+        upKeyDown = true;
     }
     else if (key == GLUT_KEY_DOWN)
     {
-        carY -= 10; // move car down
+        downKeyDown = true;
     }
 
     glutPostRedisplay(); // redraw the screen after the key press
+}
+
+void NonPrintableKeysUp(int key, int x, int y)
+{
+    if (key == GLUT_KEY_LEFT)
+    {
+        leftKeyDown = false;
+    }
+    else if (key == GLUT_KEY_RIGHT)
+    {
+        rightKeyDown = false;
+    }
+    else if (key == GLUT_KEY_UP)
+    {
+        upKeyDown = false;
+    }
+    else if (key == GLUT_KEY_DOWN)
+    {
+        downKeyDown = false;
+    }
 }
 
 // ============================================================
@@ -319,7 +416,8 @@ void PrintableKeys(unsigned char key, int x, int y)
 void Timer(int unused)
 {
 
-    // Move the demo car back and forth automatically
+    // update logic
+    moveCar();
 
     // Schedule the next Timer call (100 ms = 0.1 seconds from now)
     glutTimerFunc(16, Timer, 0);
@@ -411,13 +509,14 @@ int main(int argc, char *argv[])
     SetCanvasSize(windowWidth, windowHeight);                // set up the coordinate system
 
     // Tell the library which functions to call for each event:
-    glutDisplayFunc(GameDisplay);         // draw the scene
-    glutSpecialFunc(NonPrintableKeys);    // arrow keys, F-keys, etc.
-    glutKeyboardFunc(PrintableKeys);      // letters, numbers, Escape, etc.
-    glutMouseFunc(MouseClicked);          // mouse button clicks
-    glutPassiveMotionFunc(MouseMoved);    // mouse movement (no button held)
-    glutMotionFunc(MousePressedAndMoved); // mouse movement (button held down)
-    glutTimerFunc(100, Timer, 0);         // start the timer (fires every 100 ms)
+    glutDisplayFunc(GameDisplay);          // draw the scene
+    glutSpecialFunc(NonPrintableKeys);     // arrow keys, F-keys, etc.
+    glutSpecialUpFunc(NonPrintableKeysUp); // for when keys are released after being pressed
+    glutKeyboardFunc(PrintableKeys);       // letters, numbers, Escape, etc.
+    glutMouseFunc(MouseClicked);           // mouse button clicks
+    glutPassiveMotionFunc(MouseMoved);     // mouse movement (no button held)
+    glutMotionFunc(MousePressedAndMoved);  // mouse movement (button held down)
+    glutTimerFunc(16, Timer, 0);           // start the timer (fires every 100 ms)
 
     // Hand control to the library – it will call our functions as needed.
     // This line never returns.

@@ -29,8 +29,6 @@ using namespace std;
 
 // Position of the player's car (x = horizontal, y = vertical).
 // (0, 0) is the bottom-left corner of the window.
-int carX = 400;
-int carY = 400;
 
 // The player's score (increases as the game progresses).
 int score = 0;
@@ -95,12 +93,19 @@ int rowToYCoord(int row)
     return (GRID_ROWS - 1 - row) * CELL_SIZE;
 }
 
-// buildings logic
+void drawRoadPiece(int x, int y)
+{
+    // 0, 90, 180, 270
+    // int rot = 90 * (rand() % 4);
+    DrawSprite("assets/sprites/road/road_piece.png", x + CELL_SIZE / 2, y + CELL_SIZE / 2, 0, 1);
+}
+
 void drawBuilding(int x, int y)
 {
     // 0, 90, 180, 270
     // int rot = 90 * (rand() % 4);
-    DrawSprite("building.png", x, y, 0, 1);
+    DrawSquare(x, y, CELL_SIZE, colors[BLACK]);
+    // DrawSprite("building.png", x, y, 0, 1);
 }
 
 void drawCell(int row, int col, int type)
@@ -110,7 +115,8 @@ void drawCell(int row, int col, int type)
 
     if (type == 0)
     {
-        DrawSquare(x, y, CELL_SIZE, colors[WHITE]);
+        // DrawSquare(x, y, CELL_SIZE, colors[WHITE]);
+        drawRoadPiece(x, y);
     }
     else if (type == 1)
     {
@@ -135,10 +141,15 @@ void drawGrid(int rows, int cols)
 //  Draws the player's car as a white square at (carX, carY).
 //  To change the car's appearance, modify what's inside here.
 // ============================================================
+int carX = 0;
+int carY = 48;
+
 void drawCar()
 {
-    DrawSprite("./assets/sprites/cars/Sport/sport_red.png", carX, carY, 0, 1); // x, y, rotation, scale
+    DrawSprite("./assets/final/yellow-taxi.png", carX + CELL_SIZE / 2, carY + CELL_SIZE / 2, 0, 0.05); // x, y, rotation, scale
 }
+
+void moveCar() {}
 
 // ============================================================
 //  moveDemoCar
@@ -148,27 +159,27 @@ void drawCar()
 //  This is just an example – you can replace it with your
 //  own movement logic.
 // ============================================================
-void moveDemoCar()
-{
-    if (movingLeft)
-    {
-        carX -= 10; // move left by 10 pixels
-        if (carX < 100)
-        {
-            movingLeft = false; // reverse direction at the left edge
-        }
-    }
-    else
-    {
-        carX += 10; // move right by 10 pixels
-        if (carX > 900)
-        {
-            movingLeft = true; // reverse direction at the right edge
-        }
-    }
-}
+// void moveDemoCar()
+// {
+//     if (movingLeft)
+//     {
+//         carX -= 10; // move left by 10 pixels
+//         if (carX < 100)
+//         {
+//             movingLeft = false; // reverse direction at the left edge
+//         }
+//     }
+//     else
+//     {
+//         carX += 10; // move right by 10 pixels
+//         if (carX > 900)
+//         {
+//             movingLeft = true; // reverse direction at the right edge
+//         }
+//     }
+// }
 
-// ============================================================
+// // ============================================================
 //  GameDisplay
 //
 //  This function is called automatically every frame to draw
@@ -309,10 +320,9 @@ void Timer(int unused)
 {
 
     // Move the demo car back and forth automatically
-    moveDemoCar();
 
     // Schedule the next Timer call (100 ms = 0.1 seconds from now)
-    glutTimerFunc(100, Timer, 0);
+    glutTimerFunc(16, Timer, 0);
 
     glutPostRedisplay(); // redraw the screen after each timer tick
 }

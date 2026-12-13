@@ -232,6 +232,7 @@ bool leftKeyDown = false;
 bool rightKeyDown = false;
 bool upKeyDown = false;
 bool downKeyDown = false;
+bool spaceKeyDown = false;
 
 float posX = 96.0f;
 float posY = 48.0f;
@@ -421,27 +422,43 @@ void highlightNearestPassenger()
 {
 }
 
+void pickPassenger()
+{
+    cout << "yoo";
+    if (nearestDist < 100)
+    {
+        grid[nearestRow][nearestCol] = 0;
+    }
+    spaceKeyDown = false;
+}
+
 // runs every physics tick cuz we do not run wanna run this every drawing frame
 void handlePassengers()
 {
     findNearestPassenger();
+    if (spaceKeyDown)
+    {
+        pickPassenger();
+    }
 }
-
-// void pickPassenger(int row, int col)
-// {
-//     if (lastCollision == 3)
-// }
 
 void drawUI()
 {
     DrawRectangle(960, 0, 320, windowHeight, colors[WHITE]);
 
     // score and timer area
-    DrawRectangle(960, 200, 320, 380, colors[RED]);
+    DrawRectangle(960, 200, 320, 370, colors[CUSTOM_BLUE]);
 
     // credits at the bottom
-    DrawRectangle(960, 0, 320, 200, colors[BLACK]);
+    DrawRectangle(960, 0, 320, 210, colors[BLACK]);
     DrawTextFont("assets/fonts/inter.ttf", 16, "Rush Hour", 1120 - TextWidth("assets/fonts/inter.ttf", 16, "Ben Tennyson") / 2, 100, colors[WHITE]);
+}
+
+int carUIRotation = 0;
+void showCarSpinningUI()
+{
+    DrawSprite("assets/final/yellow-taxi.png", 1120, windowHeight - 200, carUIRotation, 0.2);
+    carUIRotation += 1;
 }
 
 void showPassengerUi(int variant)
@@ -504,6 +521,10 @@ void drawPassenger(int row, int col, int variant)
             DrawCircle(cx, cy, 26, colors[YELLOW]);
             showPassengerUi(variant);
         }
+        else
+        {
+            showCarSpinningUI();
+        }
     }
 
     switch (variant)
@@ -546,7 +567,6 @@ void drawPassengers()
 void debugDrawing()
 {
     DrawCircle(carX, carY, 5, colors[ORANGE_RED]);
-    cout << collidingWith << ", " << lastCollision << endl;
 }
 
 // ============================================================
@@ -726,8 +746,22 @@ void PrintableKeys(unsigned char key, int x, int y)
         cout << "Bomb placed at (" << carX << ", " << carY << ")" << endl;
     }
 
+    if (key == ' ')
+    {
+        spaceKeyDown = true;
+    }
+
     glutPostRedisplay(); // redraw the screen after the key press
 }
+
+// when key released
+// void PrintableKeysUp(unsigned char key, int x, int y)
+// {
+//     if (key == ' ')
+//     {
+//         spaceKeyDown = false;
+//     }
+// }
 
 // ============================================================
 //  Timer

@@ -13,6 +13,7 @@
 
 #include "util.h"   // drawing helpers (DrawCircle, DrawSquare, etc.)
 #include "sprite.h" // DrawSprite / LoadSprite
+#include "text.h"   // DrawTextFont / TextWidth
 #include <iostream> // for cout / cin
 #include <string>   // for string
 #include <cmath>    // for cos, sin, sqrt, etc.
@@ -431,28 +432,57 @@ void handlePassengers()
 //     if (lastCollision == 3)
 // }
 
+void drawUI()
+{
+    DrawRectangle(960, 0, 320, windowHeight, colors[WHITE]);
+
+    // score and timer area
+    DrawRectangle(960, 200, 320, 380, colors[RED]);
+
+    // credits at the bottom
+    DrawRectangle(960, 0, 320, 200, colors[BLACK]);
+    DrawTextFont("assets/fonts/inter.ttf", 16, "Rush Hour", 1120 - TextWidth("assets/fonts/inter.ttf", 16, "Ben Tennyson") / 2, 100, colors[WHITE]);
+}
+
 void showPassengerUi(int variant)
 {
-    // DrawRectangle(0, windowHeight - 200, 400, 200, colors[BLACK]);
     switch (variant)
     {
     case 1:
-        DrawSprite("assets/final/banner-1.png", 200, windowHeight - 200, 0, 0.3);
+        DrawSprite("assets/final/pfp-1.png", 1120, windowHeight - 150, 0, 0.3);
+        DrawTextFont("assets/fonts/thin-sans.ttf", 48, "Nabeel Sadiq", 1120 - TextWidth("assets/fonts/thin-sans.ttf", 48, "Nabeel Sadiq") / 2, windowHeight - 310, colors[BLACK]);
+        DrawSprite("assets/final/space-bar.png", 1070, windowHeight - 350, 0, 0.2);
+        DrawTextFont("assets/fonts/inter.ttf", 24, "to pick up", 1130, windowHeight - 355, colors[BLACK]);
         break;
     case 2:
-        DrawSprite("assets/final/banner-1.png", 200, windowHeight - 200, 0, 0.3);
+        DrawSprite("assets/final/pfp-2.png", 1120, windowHeight - 150, 0, 0.3);
+        DrawTextFont("assets/fonts/thin-sans.ttf", 48, "Ben Tennyson", 1120 - TextWidth("assets/fonts/thin-sans.ttf", 48, "Ben Tennyson") / 2, windowHeight - 310, colors[BLACK]);
+        DrawSprite("assets/final/space-bar.png", 1070, windowHeight - 350, 0, 0.2);
+        DrawTextFont("assets/fonts/inter.ttf", 24, "to pick up", 1130, windowHeight - 355, colors[BLACK]);
         break;
     case 3:
-        DrawSprite("assets/final/banner-1.png", 200, windowHeight - 200, 0, 0.3);
+        DrawSprite("assets/final/pfp-3.png", 1120, windowHeight - 150, 0, 0.3);
+        DrawTextFont("assets/fonts/thin-sans.ttf", 48, "Muhammad Usman", 1120 - TextWidth("assets/fonts/thin-sans.ttf", 48, "Muhammad Usman") / 2, windowHeight - 310, colors[BLACK]);
+        DrawSprite("assets/final/space-bar.png", 1070, windowHeight - 350, 0, 0.2);
+        DrawTextFont("assets/fonts/inter.ttf", 24, "to pick up", 1130, windowHeight - 355, colors[BLACK]);
         break;
     case 4:
-        DrawSprite("assets/final/banner-1.png", 200, windowHeight - 200, 0, 0.3);
+        DrawSprite("assets/final/pfp-4.png", 1120, windowHeight - 150, 0, 0.3);
+        DrawTextFont("assets/fonts/thin-sans.ttf", 48, "Areeb Abid", 1120 - TextWidth("assets/fonts/thin-sans.ttf", 48, "Areeb Abid") / 2, windowHeight - 310, colors[BLACK]);
+        DrawSprite("assets/final/space-bar.png", 1070, windowHeight - 350, 0, 0.2);
+        DrawTextFont("assets/fonts/inter.ttf", 24, "to pick up", 1130, windowHeight - 355, colors[BLACK]);
         break;
     case 5:
-        DrawSprite("assets/final/banner-1.png", 200, windowHeight - 200, 0, 0.3);
+        DrawSprite("assets/final/pfp-5.png", 1120, windowHeight - 150, 0, 0.3);
+        DrawTextFont("assets/fonts/thin-sans.ttf", 48, "Afaq Amin", 1120 - TextWidth("assets/fonts/thin-sans.ttf", 48, "Afaq Amin") / 2, windowHeight - 310, colors[BLACK]);
+        DrawSprite("assets/final/space-bar.png", 1070, windowHeight - 350, 0, 0.2);
+        DrawTextFont("assets/fonts/inter.ttf", 24, "to pick up", 1130, windowHeight - 355, colors[BLACK]);
         break;
     default:
-        DrawSprite("assets/final/banner-1.png", 200, windowHeight - 200, 0, 0.3);
+        DrawSprite("assets/final/pfp-1.png", 1120, windowHeight - 150, 0, 0.3);
+        DrawTextFont("assets/fonts/thin-sans.ttf", 48, "Nabeel Sadiq", 1120 - TextWidth("assets/fonts/thin-sans.ttf", 48, "Nabeel Sadiq") / 2, windowHeight - 310, colors[BLACK]);
+        DrawSprite("assets/final/space-bar.png", 1070, windowHeight - 350, 0, 0.2);
+        DrawTextFont("assets/fonts/inter.ttf", 24, "to pick up", 1130, windowHeight - 355, colors[BLACK]);
         break;
     }
 }
@@ -603,6 +633,9 @@ void GameDisplay()
 
     // draw the grid
     drawGrid(20, 20);
+
+    // draw the ui
+    drawUI();
 
     // draw passengers
     drawPassengers();

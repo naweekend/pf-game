@@ -425,7 +425,7 @@ void highlightNearestPassenger()
 void pickPassenger()
 {
     cout << "yoo";
-    if (nearestDist < 100)
+    if (nearestDist < 80)
     {
         grid[nearestRow][nearestCol] = 0;
     }
@@ -513,7 +513,7 @@ void drawPassenger(int row, int col, int variant)
 
     if (row == nearestRow && col == nearestCol)
     {
-        if (nearestDist < 100)
+        if (nearestDist < 80)
         {
             float cx = colToXCoord(col) + CELL_SIZE / 2.0f;
             float cy = rowToYCoord(row) + CELL_SIZE / 2.0f;

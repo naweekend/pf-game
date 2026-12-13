@@ -165,10 +165,10 @@ void drawRoadPieces(int rows, int cols)
             int x = colToXCoord(j);
             int y = rowToYCoord(i);
 
-            if (grid[i][j] == 0)
+            if (grid[i][j] == 0 or grid[i][j] == 3)
             {
-                DrawSquare(x, y, CELL_SIZE, colors[WHITE]);
-                // drawRoadPiece(x, y);
+                // DrawSquare(x, y, CELL_SIZE, colors[WHITE]);
+                drawRoadPiece(x, y);
             }
         }
     }
@@ -342,6 +342,73 @@ void moveCar()
     carY = round(posY);
 }
 
+// passengers
+int passengerVariants[20][20] = {0};
+void spawnPassengers()
+{
+    // passengers between 3 to 5
+    int passengersCount = 3 + (rand() % 3);
+    int currentPassengers = 0;
+
+    while (currentPassengers < passengersCount)
+    {
+        int randX = 0 + (rand() % 20);
+        int randY = 0 + (rand() % 20);
+
+        if (grid[randX][randY] == 0)
+        {
+            int randVariant = 1 + (rand() % 5);
+            grid[randX][randY] = 3;
+            passengerVariants[randX][randY] = currentPassengers + 1;
+            currentPassengers++;
+        }
+    }
+}
+
+void drawPassenger(int row, int col, int variant)
+{
+    int x = colToXCoord(col);
+    int y = rowToYCoord(row);
+
+    // drawRoadPiece(x, y);
+
+    switch (variant)
+    {
+    case 1:
+        DrawSprite("assets/final/passenger-1.png", x + CELL_SIZE / 2, y + CELL_SIZE / 2, 0, 0.06);
+        break;
+    case 2:
+        DrawSprite("assets/final/passenger-2.png", x + CELL_SIZE / 2, y + CELL_SIZE / 2, 0, 0.06);
+        break;
+    case 3:
+        DrawSprite("assets/final/passenger-3.png", x + CELL_SIZE / 2, y + CELL_SIZE / 2, 0, 0.06);
+        break;
+    case 4:
+        DrawSprite("assets/final/passenger-4.png", x + CELL_SIZE / 2, y + CELL_SIZE / 2, 0, 0.06);
+        break;
+    case 5:
+        DrawSprite("assets/final/passenger-5.png", x + CELL_SIZE / 2, y + CELL_SIZE / 2, 0, 0.06);
+        break;
+    default:
+        DrawSprite("assets/final/passenger-1.png", x + CELL_SIZE / 2, y + CELL_SIZE / 2, 0, 0.06);
+        break;
+    }
+}
+
+void drawPassengers()
+{
+    for (int i = 0; i < GRID_ROWS; i++)
+    {
+        for (int j = 0; j < GRID_COLS; j++)
+        {
+            if (grid[i][j] == 3)
+            {
+                drawPassenger(i, j, passengerVariants[i][j]);
+            }
+        }
+    }
+}
+
 void debugDrawing()
 {
     DrawCircle(carX, carY, 5, colors[ORANGE_RED]);
@@ -429,8 +496,12 @@ void GameDisplay()
     // DrawRoundRect(350, 100, 100, 50, colors[LIME_GREEN], 20);
 
     // drawing here
+
     // draw the grid
     drawGrid(20, 20);
+
+    // draw passengers
+    drawPassengers();
 
     // Draw the player's car
     drawCar();
@@ -622,6 +693,10 @@ int main(int argc, char *argv[])
     int windowWidth = 960;
     int windowHeight = 960;
 
+    // custom
+    initRoofVariants();
+    spawnPassengers();
+
     InitRandomizer(); // seed the random number generator
 
     glutInit(&argc, argv);                                   // initialize the graphics library
@@ -643,8 +718,6 @@ int main(int argc, char *argv[])
 
     // Hand control to the library – it will call our functions as needed.
     // This line never returns.
-    // custom
-    initRoofVariants();
     glutMainLoop();
 
     return 0;

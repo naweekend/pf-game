@@ -47,6 +47,8 @@ bool movingLeft = true;
 //
 //  You do NOT need to change this function.
 // ============================================================
+int windowWidth = 960 + 320;
+int windowHeight = 960;
 void SetCanvasSize(int width, int height)
 {
     glMatrixMode(GL_PROJECTION);
@@ -247,15 +249,21 @@ void drawCar()
     DrawSprite("./assets/final/yellow-taxi.png", carX + CELL_SIZE / 2, carY + CELL_SIZE / 2, carAngle, 0.05); // x, y, rotation, scale
 }
 
-bool isCellSolid(float x, float y)
+int collidingWith = 0;
+int lastCollision = 0;
+bool isCellSolid(float x, float y, int &collidingWith)
 {
     int col = (int)floor(x / CELL_SIZE);
     int row = GRID_ROWS - 1 - (int)floor(y / CELL_SIZE);
 
     // check the window boundaries lol
     if (row < 0 || row >= GRID_ROWS || col < 0 || col >= GRID_COLS)
+    {
+        collidingWith = 0;
         return true;
+    }
 
+    collidingWith = grid[row][col];
     return grid[row][col] != 0;
 }
 
@@ -281,8 +289,14 @@ bool isCarColliding(float px, float py, float angle)
     };
 
     for (int i = 0; i < 6; i++)
-        if (isCellSolid(pts[i][0], pts[i][1]))
+        if (isCellSolid(pts[i][0], pts[i][1], collidingWith))
+        {
+            if (collidingWith != 0)
+            {
+                lastCollision = collidingWith;
+            }
             return true;
+        }
 
     return false;
 }
@@ -344,6 +358,8 @@ void moveCar()
 
 // passengers
 int passengerVariants[20][20] = {0};
+int currentPlayer = 0;
+
 void spawnPassengers()
 {
     // passengers between 3 to 5
@@ -357,11 +373,87 @@ void spawnPassengers()
 
         if (grid[randX][randY] == 0)
         {
-            int randVariant = 1 + (rand() % 5);
             grid[randX][randY] = 3;
             passengerVariants[randX][randY] = currentPassengers + 1;
             currentPassengers++;
         }
+    }
+}
+
+int nearestRow = -1, nearestCol = -1;
+float nearestDist = 0.0f;
+
+void findNearestPassenger()
+{
+    float carCX = carX + CELL_SIZE / 2.0f;
+    float carCY = carY + CELL_SIZE / 2.0f;
+
+    float nearestDistanceSquared = 1e12f;
+
+    for (int i = 0; i < GRID_ROWS; i++)
+    {
+        for (int j = 0; j < GRID_COLS; j++)
+        {
+            if (grid[i][j] != 3)
+                continue;
+
+            int passengerCX = colToXCoord(j) + CELL_SIZE / 2.0f;
+            int passengerCY = rowToYCoord(i) + CELL_SIZE / 2.0f;
+
+            float dx = passengerCX - carCX;
+            float dy = passengerCY - carCY;
+            // distance formula
+            float distanceSquared = dx * dx + dy * dy;
+
+            if (distanceSquared < nearestDistanceSquared)
+            {
+                nearestDistanceSquared = distanceSquared;
+                nearestDist = sqrt(nearestDistanceSquared);
+                nearestRow = i;
+                nearestCol = j;
+            }
+        }
+    }
+}
+
+void highlightNearestPassenger()
+{
+}
+
+// runs every physics tick cuz we do not run wanna run this every drawing frame
+void handlePassengers()
+{
+    findNearestPassenger();
+}
+
+// void pickPassenger(int row, int col)
+// {
+//     if (lastCollision == 3)
+// }
+
+void showPassengerUi(int variant)
+{
+    // DrawRectangle(0, windowHeight - 200, 400, 200, colors[BLACK]);
+    switch (variant)
+    {
+    case 1:
+        DrawSprite("assets/final/banner-1.png", 200, windowHeight - 200, 0, 0.3);
+        break;
+    case 2:
+        DrawSprite("assets/final/banner-1.png", 200, windowHeight - 200, 0, 0.3);
+        break;
+    case 3:
+        DrawSprite("assets/final/banner-1.png", 200, windowHeight - 200, 0, 0.3);
+        break;
+    case 4:
+        DrawSprite("assets/final/banner-1.png", 200, windowHeight - 200, 0, 0.3);
+        break;
+    case 5:
+        DrawSprite("assets/final/banner-1.png", 200, windowHeight - 200, 0, 0.3);
+        break;
+    default:
+        DrawSprite("assets/final/banner-1.png", 200, windowHeight - 200, 0, 0.3);
+        break;
     }
 }
 
@@ -371,6 +463,18 @@ void drawPassenger(int row, int col, int variant)
     int y = rowToYCoord(row);
 
     // drawRoadPiece(x, y);
+
+    if (row == nearestRow && col == nearestCol)
+    {
+        if (nearestDist < 100)
+        {
+            float cx = colToXCoord(col) + CELL_SIZE / 2.0f;
+            float cy = rowToYCoord(row) + CELL_SIZE / 2.0f;
+
+            DrawCircle(cx, cy, 26, colors[YELLOW]);
+            showPassengerUi(variant);
+        }
+    }
 
     switch (variant)
     {
@@ -412,7 +516,7 @@ void drawPassengers()
 void debugDrawing()
 {
     DrawCircle(carX, carY, 5, colors[ORANGE_RED]);
-    cout << "yo";
+    cout << collidingWith << ", " << lastCollision << endl;
 }
 
 // ============================================================
@@ -612,6 +716,7 @@ void Timer(int unused)
 
     // update logic
     moveCar();
+    handlePassengers();
 
     // Schedule the next Timer call (100 ms = 0.1 seconds from now)
     glutTimerFunc(16, Timer, 0);
@@ -689,9 +794,6 @@ int main(int argc, char *argv[])
 {
     // random seed
     srand(time(nullptr));
-
-    int windowWidth = 960;
-    int windowHeight = 960;
 
     // custom
     initRoofVariants();

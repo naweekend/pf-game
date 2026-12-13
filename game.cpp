@@ -88,9 +88,19 @@ int colToXCoord(int col)
     return col * CELL_SIZE;
 }
 
+int XCoordToCol(int x)
+{
+    return x / CELL_SIZE;
+}
+
 int rowToYCoord(int row)
 {
     return (GRID_ROWS - 1 - row) * CELL_SIZE;
+}
+
+int YCoordToRow(int y)
+{
+    return GRID_ROWS - 1 - int(y / CELL_SIZE);
 }
 
 void drawRoadPiece(int x, int y)
@@ -214,16 +224,16 @@ void drawGrid(int rows, int cols)
 //  Draws the player's car as a white square at (carX, carY).
 //  To change the car's appearance, modify what's inside here.
 // ============================================================
-int carX = 0;
-int carY = 48;
 
 bool leftKeyDown = false;
 bool rightKeyDown = false;
 bool upKeyDown = false;
 bool downKeyDown = false;
 
-float posX = 0.0f;
+float posX = 96.0f;
 float posY = 48.0f;
+int carX = 96;
+int carY = 48;
 float carAngle = 0.0f;
 float speed = 0.0f;
 
@@ -237,6 +247,46 @@ void drawCar()
     DrawSprite("./assets/final/yellow-taxi.png", carX + CELL_SIZE / 2, carY + CELL_SIZE / 2, carAngle, 0.05); // x, y, rotation, scale
 }
 
+bool isCellSolid(float x, float y)
+{
+    int col = (int)floor(x / CELL_SIZE);
+    int row = GRID_ROWS - 1 - (int)floor(y / CELL_SIZE);
+
+    // check the window boundaries lol
+    if (row < 0 || row >= GRID_ROWS || col < 0 || col >= GRID_COLS)
+        return true;
+
+    return grid[row][col] != 0;
+}
+
+bool isCarColliding(float px, float py, float angle)
+{
+    float cx = px + CELL_SIZE / 2.0f;
+    float cy = py + CELL_SIZE / 2.0f;
+
+    float rad = (angle + 90) * 3.14159265f / 180.0f;
+    float fx = cos(rad), fy = sin(rad);
+    float rx = fy, ry = -fx;
+
+    const float HALF_LEN = 24.0f;
+    const float HALF_WID = 12.0f;
+
+    float pts[6][2] = {
+        {cx + fx * HALF_LEN + rx * HALF_WID, cy + fy * HALF_LEN + ry * HALF_WID},
+        {cx + fx * HALF_LEN - rx * HALF_WID, cy + fy * HALF_LEN - ry * HALF_WID},
+        {cx - fx * HALF_LEN + rx * HALF_WID, cy - fy * HALF_LEN + ry * HALF_WID},
+        {cx - fx * HALF_LEN - rx * HALF_WID, cy - fy * HALF_LEN - ry * HALF_WID},
+        {cx + fx * HALF_LEN, cy + fy * HALF_LEN},
+        {cx - fx * HALF_LEN, cy - fy * HALF_LEN},
+    };
+
+    for (int i = 0; i < 6; i++)
+        if (isCellSolid(pts[i][0], pts[i][1]))
+            return true;
+
+    return false;
+}
+
 void moveCar()
 {
     const float reverseMaxSpeed = MAX_SPEED - 1.5f;
@@ -245,43 +295,57 @@ void moveCar()
     {
         speed += ACCELERATION;
         if (speed > MAX_SPEED)
-        {
             speed = MAX_SPEED;
-        }
     }
     else if (downKeyDown && !upKeyDown)
     {
         speed -= ACCELERATION;
         if (speed < -reverseMaxSpeed)
-        {
             speed = -reverseMaxSpeed;
-        }
     }
     else
     {
         speed *= DAMPING;
         if (fabs(speed) < 0.05f)
-        {
             speed = 0.0f;
-        }
     }
 
     float steerDir = (speed >= 0.0f) ? 1.0f : -1.0f;
+    float newAngle = carAngle;
     if (leftKeyDown && !rightKeyDown)
-    {
-        carAngle += TURN_SPEED * steerDir;
-    }
+        newAngle += TURN_SPEED * steerDir;
     else if (rightKeyDown && !leftKeyDown)
-    {
-        carAngle -= TURN_SPEED * steerDir;
-    }
+        newAngle -= TURN_SPEED * steerDir;
+
+    if (!isCarColliding(posX, posY, newAngle))
+        carAngle = newAngle;
 
     float rad = (carAngle + 90) * 3.14159265f / 180.0f;
-    posX += cos(rad) * speed;
-    posY += sin(rad) * speed;
+    float dx = cos(rad) * speed;
+    float dy = sin(rad) * speed;
+    bool hit = false;
+
+    if (!isCarColliding(posX + dx, posY, carAngle))
+        posX += dx;
+    else
+        hit = true;
+
+    if (!isCarColliding(posX, posY + dy, carAngle))
+        posY += dy;
+    else
+        hit = true;
+
+    if (hit)
+        speed *= -0.3f;
 
     carX = round(posX);
     carY = round(posY);
+}
+
+void debugDrawing()
+{
+    DrawCircle(carX, carY, 5, colors[ORANGE_RED]);
+    cout << "yo";
 }
 
 // ============================================================
@@ -370,6 +434,9 @@ void GameDisplay()
 
     // Draw the player's car
     drawCar();
+
+    // draw debugging stuff
+    debugDrawing();
 
     // Show everything on screen (do not remove this line)
     glutSwapBuffers();
